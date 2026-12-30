@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taskflow - My To-Do List</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="app-header">
+            <div>
+                <p class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL WORKSPACE</p>
+                <h1>Today</h1>
+                <p class="header-note">A little progress goes a long way. What’s on your mind?</p>
+            </div>
+            <div class="avatar" aria-hidden="true">T</div>
+        </header>
+
+        <section class="composer" aria-label="Add a task">
+            <div class="composer-main">
+                <span class="composer-plus" aria-hidden="true">+</span>
+                <input type="text" id="taskInput" placeholder="Add a new task..." autocomplete="off">
+                <button id="addBtn" type="button">Add task</button>
+            </div>
+            <div class="task-options">
+                <label class="date-field" for="dueInput">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2.5"/><path d="M7.5 3v4M16.5 3v4M3.5 10h17"/></svg>
+                    <input type="datetime-local" id="dueInput" aria-label="Task due date and time">
+                </label>
+                <button id="reminderToggle" class="reminder-toggle" type="button" aria-pressed="false" title="Notify me at the due date and time">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>
+                    <span id="reminderLabel">Reminder off</span>
+                </button>
+                <span class="reminder-note">Reminder alerts work while this page is open</span>
+            </div>
+        </section>
+
+        <section class="toolbar" aria-label="Task controls">
+            <div class="filters" role="tablist" aria-label="Filter tasks">
+                <button class="filter-btn active" type="button" data-filter="all" role="tab">All <span id="allCount">0</span></button>
+                <button class="filter-btn" type="button" data-filter="active" role="tab">Active <span id="activeCount">0</span></button>
+                <button class="filter-btn" type="button" data-filter="completed" role="tab">Completed <span id="completedCount">0</span></button>
+            </div>
+            <label class="search-box" for="searchInput">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m21 21-4.35-4.35m1.35-5.15a6.5 6.5 0 1 1-13 0 6.5 6.5 0 0 1 13 0Z"/></svg>
+                <input type="search" id="searchInput" placeholder="Search">
+            </label>
+        </section>
+
+        <section class="task-section">
+            <div class="task-meta">
+                <div>
+                    <h2>Your tasks</h2>
+                    <p id="taskSummary">0 tasks</p>
+                </div>
+                <button id="clearCompleted" type="button">Clear completed</button>
+            </div>
+            <ul id="taskList"></ul>
+            <div id="emptyState" class="empty-state">
+                <div class="empty-icon" aria-hidden="true">✓</div>
+                <h2>No tasks to show</h2>
+                <p>Add a task above or try a different filter.</p>
+            </div>
+        </section>
+    </main>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
